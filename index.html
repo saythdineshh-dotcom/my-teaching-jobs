@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UAE Teaching Vacancies (Sharjah, Dubai, Abu Dhabi)</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        h1 { color: #102a43; margin-bottom: 5px; font-size: 24px; }
+        .updated { color: #627d98; font-size: 14px; margin-bottom: 15px; }
+        .filters { margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+        .filter-btn { padding: 8px 16px; border: 1px solid #2b6cb0; background: white; color: #2b6cb0; border-radius: 20px; cursor: pointer; font-weight: 600; }
+        .filter-btn.active, .filter-btn:hover { background: #2b6cb0; color: white; }
+        .job-card { border-left: 5px solid #2b6cb0; background: #f8fafc; padding: 15px 20px; margin-bottom: 14px; border-radius: 6px; }
+        .meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .school { font-weight: bold; color: #2b6cb0; font-size: 15px; }
+        .badge { background: #e2e8f0; color: #334e68; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .title { font-size: 18px; margin: 6px 0 12px 0; color: #102a43; font-weight: 500; }
+        a.btn { display: inline-block; padding: 7px 14px; background: #2b6cb0; color: white; text-decoration: none; border-radius: 5px; font-size: 14px; font-weight: 500; }
+        a.btn:hover { background: #1a365d; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Biology, Science & Physics Vacancies (UAE)</h1>
+        <div class="updated">Last Auto-Updated: 28 Nov 2026, 07:29 PM UTC | Total Found: 0</div>
+        
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterJobs('All')">All Emirates</button>
+            <button class="filter-btn" onclick="filterJobs('Sharjah')">Sharjah</button>
+            <button class="filter-btn" onclick="filterJobs('Dubai')">Dubai</button>
+            <button class="filter-btn" onclick="filterJobs('Abu Dhabi')">Abu Dhabi</button>
+        </div>
+
+        <div id="job-list">
+<p>ഇന്ന് പുതിയ ഒഴിവുകളൊന്നും കണ്ടെത്തിയില്ല. നാളെ വീണ്ടും പരിശോധിക്കുക.</p>
+        </div>
+    </div>
+    <script>
+        function filterJobs(emirate) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.querySelectorAll('.job-card').forEach(card => {
+                if (emirate === 'All' || card.dataset.emirate === emirate || card.dataset.emirate === 'UAE (All)') {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
